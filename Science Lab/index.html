@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Science Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Little Science Lab</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#periodic">Periodic Table</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="eyebrow">WELCOME TO YOUR DIGITAL LAB</p>
+        <h1>Explore science.<br><span>Try something new.</span></h1>
+        <p>Discover how everyday things work through simple experiments, colours, reactions and discoveries.</p>
+        <a href="#experiments" class="main-button">Enter the lab</a>
+    </div>
+
+    <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-flask">
+            <div class="flask-neck"></div>
+            <div class="flask-liquid"></div>
+            <div class="flask-bubble bubble-one"></div>
+            <div class="flask-bubble bubble-two"></div>
+            <div class="flask-bubble bubble-three"></div>
+        </div>
+        <div class="floating-dot dot-one"></div>
+        <div class="floating-dot dot-two"></div>
+        <div class="floating-dot dot-three"></div>
+    </div>
+</section>
+
+<section class="intro">
+    <p class="eyebrow">LEARN BY DOING</p>
+    <h2>Science is everywhere.</h2>
+    <p>Choose an experiment, move the ingredients into the lab and see what happens. Every experiment teaches you something different.</p>
+</section>
+
+<section class="experiments-section" id="experiments">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">THE EXPERIMENTS</p>
+            <h2>Choose your experiment</h2>
+        </div>
+        <p>Six small discoveries waiting for you.</p>
+    </div>
+
+    <div class="experiment-grid" id="experimentCards">
+
+        <article class="experiment-card" data-open="exp1">
+            <div class="card-art art-one"><div class="mini-bottle"></div></div>
+            <p>EXPERIMENT 01</p>
+            <h3>The Fizzy Reaction</h3>
+            <span>Watch two kitchen ingredients react.</span>
+            <button>Start experiment →</button>
+        </article>
+
+        <article class="experiment-card" data-open="exp2">
+            <div class="card-art art-two"><div class="mini-tubes"></div></div>
+            <p>EXPERIMENT 02</p>
+            <h3>Colour Detective</h3>
+            <span>Discover how liquids change colour.</span>
+            <button>Start experiment →</button>
+        </article>
+
+        <article class="experiment-card" data-open="exp3">
+            <div class="card-art art-three"><div class="mini-layer"></div></div>
+            <p>EXPERIMENT 03</p>
+            <h3>Oil and Water</h3>
+            <span>Find out why some liquids do not mix.</span>
+            <button>Start experiment →</button>
+        </article>
+
+        <article class="experiment-card" data-open="exp4">
+            <div class="card-art art-four"><div class="colour-circles"></div></div>
+            <p>EXPERIMENT 04</p>
+            <h3>Colour Mixing</h3>
+            <span>Create new colours from basic ones.</span>
+            <button>Start experiment →</button>
+        </article>
+
+        <article class="experiment-card" data-open="exp5">
+            <div class="card-art art-five"><div class="mini-water"></div></div>
+            <p>EXPERIMENT 05</p>
+            <h3>Float or Sink?</h3>
+            <span>Test different objects in water.</span>
+            <button>Start experiment →</button>
+        </article>
+
+        <article class="experiment-card" data-open="exp6">
+            <div class="card-art art-six"><div class="mini-crystal"></div></div>
+            <p>EXPERIMENT 06</p>
+            <h3>Growing Crystals</h3>
+            <span>Explore how crystals can form.</span>
+            <button>Start experiment →</button>
+        </article>
+
+    </div>
+</section>
+
+<section class="lab-section" id="labArea">
+    <button id="backButton" class="back-button">← Back to experiments</button>
+
+    <div class="lab-header">
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h2 id="labTitle">Experiment</h2>
+        <p id="labDescription">Follow the instructions and experiment.</p>
+    </div>
+
+    <div class="lab-panels">
+
+        <div class="lab-panel" id="exp1">
+            <div class="lab-instructions">
+                <h3>Make a fizzy reaction</h3>
+                <p>Combine baking soda and vinegar to see a chemical reaction.</p>
+                <div class="ingredient-list">
+                    <div class="ingredient" draggable="true" data-item="soda" data-experiment="exp1">Baking soda</div>
+                    <div class="ingredient" draggable="true" data-item="vinegar" data-experiment="exp1">Vinegar</div>
+                </div>
+                <p class="hint">Drag both ingredients into the beaker.</p>
+                <button class="reset-button" data-reset="exp1">Reset experiment</button>
+            </div>
+            <div class="lab-workspace">
+                <div class="beaker drop-zone" data-experiment="exp1">
+                    <div class="beaker-liquid" id="reactionLiquid"></div>
+                    <div id="reactionBubbles"></div>
+                    <span class="beaker-label">BEAKER</span>
+                </div>
+                <p class="result" id="result1">Waiting for ingredients...</p>
+            </div>
+        </div>
+
+        <div class="lab-panel" id="exp2">
+            <div class="lab-instructions">
+                <h3>Test the liquids</h3>
+                <p>Red cabbage indicator changes colour depending on whether a liquid is acidic or basic.</p>
+                <div class="ingredient-list">
+                    <div class="ingredient" draggable="true" data-item="water" data-experiment="exp2">Water</div>
+                    <div class="ingredient" draggable="true" data-item="acid" data-experiment="exp2">Vinegar</div>
+                    <div class="ingredient" draggable="true" data-item="base" data-experiment="exp2">Baking soda solution</div>
+                </div>
+                <p class="hint">Drop one ingredient into each test tube.</p>
+                <button class="reset-button" data-reset="exp2">Reset experiment</button>
+            </div>
+            <div class="lab-workspace">
+                <div class="tube-row">
+                    <div class="test-tube drop-zone" data-experiment="exp2" data-tube="0"><div class="tube-liquid"></div></div>
+                    <div class="test-tube drop-zone" data-experiment="exp2" data-tube="1"><div class="tube-liquid"></div></div>
+                    <div class="test-tube drop-zone" data-experiment="exp2" data-tube="2"><div class="tube-liquid"></div></div>
+                </div>
+                <p class="result" id="result2">Your test tubes are empty.</p>
+            </div>
+        </div>
+
+        <div class="lab-panel" id="exp3">
+            <div class="lab-instructions">
+                <h3>Why don't they mix?</h3>
+                <p>Water and oil have different properties. See what happens when you combine them.</p>
+                <div class="ingredient-list">
+                    <div class="ingredient" draggable="true" data-item="water" data-experiment="exp3">Water</div>
+                    <div class="ingredient" draggable="true" data-item="oil" data-experiment="exp3">Oil</div>
+                </div>
+                <p class="hint">Drag both liquids into the container.</p>
+                <button class="reset-button" data-reset="exp3">Reset experiment</button>
+            </div>
+            <div class="lab-workspace">
+                <div class="density-vessel drop-zone" data-experiment="exp3">
+                    <div id="densityWater"></div>
+                    <div id="densityOil"></div>
+                </div>
+                <p class="result" id="result3">The container is empty.</p>
+            </div>
+        </div>
+
+        <div class="lab-panel" id="exp4">
+            <div class="lab-instructions">
+                <h3>Create a new colour</h3>
+                <p>Mix two basic paint colours and discover the result.</p>
+                <div class="ingredient-list">
+                    <div class="ingredient" draggable="true" data-item="red" data-experiment="exp4">Red</div>
+                    <div class="ingredient" draggable="true" data-item="yellow" data-experiment="exp4">Yellow</div>
+                    <div class="ingredient" draggable="true" data-item="blue" data-experiment="exp4">Blue</div>
+                </div>
+                <p class="hint">Drop two different colours into the mixing bowl.</p>
+                <button class="reset-button" data-reset="exp4">Reset experiment</button>
+            </div>
+            <div class="lab-workspace">
+                <div class="mixing-bowl drop-zone" data-experiment="exp4">
+                    <div id="mixedColour"></div>
+                </div>
+                <p class="result" id="result4">Ready to mix colours.</p>
+            </div>
+        </div>
+
+        <div class="lab-panel" id="exp5">
+            <div class="lab-instructions">
+                <h3>Float or sink?</h3>
+                <p>Test these objects and see how they behave in water.</p>
+                <div class="ingredient-list">
+                    <div class="ingredient" draggable="true" data-item="cork" data-experiment="exp5">Cork</div>
+                    <div class="ingredient" draggable="true" data-item="coin" data-experiment="exp5">Coin</div>
+                    <div class="ingredient" draggable="true" data-item="wood" data-experiment="exp5">Wood block</div>
+                    <div class="ingredient" draggable="true" data-item="stone" data-experiment="exp5">Stone</div>
+                </div>
+                <p class="hint">Drop objects into the water.</p>
+                <button class="reset-button" data-reset="exp5">Reset experiment</button>
+            </div>
+            <div class="lab-workspace">
+                <div class="floating-vessel drop-zone" data-experiment="exp5">
+                    <div id="floatingObjects"></div>
+                    <div class="water-surface"></div>
+                </div>
+                <p class="result" id="result5">Waiting for an object...</p>
+            </div>
+        </div>
+
+        <div class="lab-panel" id="exp6">
+            <div class="lab-instructions">
+                <h3>How crystals grow</h3>
+                <p>Salt can dissolve in water. When water evaporates, salt crystals can form again.</p>
+                <div class="ingredient-list">
+                    <div class="ingredient" draggable="true" data-item="salt" data-experiment="exp6">Salt</div>
+                    <div class="ingredient" draggable="true" data-item="water" data-experiment="exp6">Warm water</div>
+                </div>
+                <p class="hint">Add both ingredients to the dish.</p>
+                <button class="reset-button" data-reset="exp6">Reset experiment</button>
+            </div>
+            <div class="lab-workspace">
+                <div class="crystal-dish drop-zone" data-experiment="exp6">
+                    <div id="crystalWater"></div>
+                    <div id="crystalParticles"></div>
+                </div>
+                <p class="result" id="result6">The dish is empty.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="question-area">
+        <h3>Think about it</h3>
+        <p>Test what you learned with a question.</p>
+        <div class="question-buttons">
+            <button data-question="1" data-answer="1">What gas forms in the fizzy reaction?</button>
+            <button data-question="2" data-answer="2">What colour does an acidic cabbage indicator become?</button>
+            <button data-question="3" data-answer="3">Why does oil float on water?</button>
+            <button data-question="4" data-answer="4">What colour do red and yellow paint make?</button>
+            <button data-question="5" data-answer="5">Why does a coin sink?</button>
+            <button data-question="6" data-answer="6">What remains when salt water evaporates?</button>
+        </div>
+        <div class="answers">
+            <p id="answer1" class="answer"></p>
+            <p id="answer2" class="answer"></p>
+            <p id="answer3" class="answer"></p>
+            <p id="answer4" class="answer"></p>
+            <p id="answer5" class="answer"></p>
+            <p id="answer6" class="answer"></p>
+        </div>
+    </div>
+</section>
+
+<section class="progress-section">
+    <p class="eyebrow">YOUR DISCOVERIES</p>
+    <h2>Lab progress</h2>
+    <div class="progress-track"><div id="progressFill"></div></div>
+    <p id="progressText">0 of 6 experiments completed</p>
+    <p id="progressCount">Keep exploring!</p>
+</section>
+
+<section class="periodic-section" id="periodic">
+    <p class="eyebrow">CHEMISTRY CORNER</p>
+    <h2>The Periodic Table</h2>
+    <p class="periodic-description">Explore the 118 known chemical elements. Select any element to learn more.</p>
+
+    <div class="periodic-legend">
+        <span><i class="legend-metal"></i> Metals</span>
+        <span><i class="legend-nonmetal"></i> Nonmetals</span>
+        <span><i class="legend-metalloid"></i> Metalloids</span>
+        <span><i class="legend-noble"></i> Noble gases</span>
+    </div>
+
+    <div class="periodic-scroll">
+        <div id="periodicTable" class="periodic-table"></div>
+    </div>
+
+    <div class="element-details">
+        <div class="detail-symbol" id="detailSymbol">?</div>
+        <div>
+            <h3 id="detailName">Choose an element</h3>
+            <p id="detailInfo">Its atomic number will appear here.</p>
+            <p id="detailExtra">Select one of the elements above to discover more.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>Little Science Lab</h3>
+    <p>Curiosity starts with one small experiment.</p>
+    <p class="footer-note">Educational simulations. Real experiments should use small kitchen quantities, open containers and adult supervision. Never taste experiment ingredients or mix them with cleaning products.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

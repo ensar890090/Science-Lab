@@ -1,0 +1,982 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8faf5;
+    color: #293b2d;
+}
+
+header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #e5eadf;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #536453;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #4b8b59;
+}
+
+.hero {
+    min-height: 520px;
+    padding: 70px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #eaf1e5;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 520px;
+}
+
+.eyebrow {
+    color: #739276;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #729778;
+}
+
+.hero-text > p:not(.eyebrow) {
+    color: #657365;
+    line-height: 1.8;
+    max-width: 430px;
+    margin-bottom: 28px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #587d5d;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: 0.25s;
+}
+
+.main-button:hover {
+    background: #385e40;
+    transform: translateY(-3px);
+}
+
+.hero-art {
+    width: 360px;
+    height: 350px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #c0d1bb;
+    border-radius: 50%;
+    animation: rotate 18s linear infinite;
+}
+
+.orbit-one {
+    width: 300px;
+    height: 300px;
+}
+
+.orbit-two {
+    width: 230px;
+    height: 230px;
+    animation-direction: reverse;
+}
+
+.hero-flask {
+    position: relative;
+    width: 135px;
+    height: 175px;
+    border: 4px solid #78977c;
+    border-radius: 12px 12px 40px 40px;
+    overflow: hidden;
+    background: #ffffffa6;
+    animation: float 3s ease-in-out infinite;
+}
+
+.flask-neck {
+    position: absolute;
+    width: 48px;
+    height: 38px;
+    border: 4px solid #78977c;
+    border-bottom: none;
+    top: -38px;
+    left: 39px;
+}
+
+.flask-liquid {
+    position: absolute;
+    bottom: 0;
+    height: 58%;
+    width: 100%;
+    background: #a7c9a2;
+    animation: liquidWave 3s ease-in-out infinite alternate;
+}
+
+.flask-bubble {
+    position: absolute;
+    z-index: 2;
+    bottom: 30px;
+    width: 10px;
+    height: 10px;
+    background: #e6f2e2;
+    border-radius: 50%;
+    animation: rise 2s infinite;
+}
+
+.bubble-one { left: 35px; }
+.bubble-two { left: 75px; animation-delay: .5s; }
+.bubble-three { left: 55px; animation-delay: 1s; }
+
+.floating-dot {
+    position: absolute;
+    background: #8eae8d;
+    border-radius: 50%;
+    animation: float 3s ease-in-out infinite;
+}
+
+.dot-one { width: 17px; height: 17px; top: 40px; left: 60px; }
+.dot-two { width: 11px; height: 11px; bottom: 55px; right: 40px; animation-delay: 1s; }
+.dot-three { width: 22px; height: 22px; top: 80px; right: 45px; animation-delay: .5s; }
+
+.intro {
+    padding: 85px 15%;
+    text-align: center;
+}
+
+.intro h2, .section-heading h2, .progress-section h2, .periodic-section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.intro > p:last-child {
+    max-width: 620px;
+    margin: auto;
+    color: #778277;
+    line-height: 1.8;
+}
+
+.experiments-section {
+    padding: 65px 9%;
+    background: #f0f4ec;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 35px;
+}
+
+.section-heading > p {
+    color: #7c897a;
+    font-size: 14px;
+}
+
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.experiment-card {
+    background: white;
+    border: 1px solid #e4e9df;
+    padding: 16px;
+    border-radius: 7px;
+    transition: .3s;
+    cursor: pointer;
+    animation: appear .6s both;
+}
+
+.experiment-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #536b5015;
+}
+
+.experiment-card > p {
+    color: #829581;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 18px 0 9px;
+}
+
+.experiment-card h3 {
+    margin-bottom: 9px;
+    font-size: 20px;
+}
+
+.experiment-card > span {
+    font-size: 13px;
+    color: #829082;
+    display: block;
+    min-height: 35px;
+}
+
+.experiment-card button {
+    border: none;
+    background: none;
+    color: #58805c;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+.card-art {
+    height: 135px;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.art-one { background: #e7f0e3; }
+.art-two { background: #f2e9ed; }
+.art-three { background: #e5edf0; }
+.art-four { background: #f2ede2; }
+.art-five { background: #e3edf0; }
+.art-six { background: #ece9f2; }
+
+.mini-bottle {
+    width: 55px;
+    height: 80px;
+    border: 3px solid #6d9574;
+    border-radius: 7px 7px 18px 18px;
+    background: linear-gradient(to top, #9bc9a0 45%, transparent 45%);
+    animation: float 2.5s infinite;
+}
+
+.mini-tubes {
+    width: 100px;
+    height: 65px;
+    background:
+        linear-gradient(to top, #cf8e9d 45%, transparent 45%) 0 0 / 25px 65px,
+        linear-gradient(to top, #a9b5d9 45%, transparent 45%) 38px 0 / 25px 65px,
+        linear-gradient(to top, #a3c99e 45%, transparent 45%) 76px 0 / 25px 65px;
+    background-repeat: no-repeat;
+    border-bottom: 3px solid #8b9a8a;
+    animation: float 3s infinite;
+}
+
+.mini-layer {
+    width: 100px;
+    height: 85px;
+    border: 3px solid #8ca8aa;
+    border-radius: 7px 7px 20px 20px;
+    background: linear-gradient(to bottom, #e3c68d 50%, #9cc6d3 50%);
+    animation: float 3s infinite;
+}
+
+.colour-circles {
+    width: 120px;
+    height: 75px;
+    background: radial-gradient(circle at 35% 50%, #db7772 0 32px, transparent 33px), radial-gradient(circle at 65% 50%, #e3c15f 0 32px, transparent 33px);
+    animation: float 2.5s infinite;
+}
+
+.mini-water {
+    width: 110px;
+    height: 70px;
+    border: 3px solid #85a7b0;
+    border-radius: 5px 5px 25px 25px;
+    background: linear-gradient(to top, #a6d2df 60%, transparent 60%);
+    animation: float 3s infinite;
+}
+
+.mini-crystal {
+    width: 90px;
+    height: 80px;
+    background: linear-gradient(135deg, transparent 35%, #b9b1d8 36% 60%, transparent 61%);
+    animation: float 3s infinite;
+}
+
+.lab-section {
+    display: none;
+    padding: 55px 9%;
+    background: #fff;
+}
+
+.lab-section.active {
+    display: block;
+    animation: appear .5s;
+}
+
+.back-button {
+    border: none;
+    background: none;
+    color: #628066;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+
+.lab-header {
+    margin-bottom: 30px;
+}
+
+.lab-header h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.lab-header > p:last-child {
+    color: #819080;
+}
+
+.lab-panel {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: #f7f9f5;
+    border: 1px solid #e5eadd;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.lab-panel.active {
+    display: grid;
+    animation: appear .4s;
+}
+
+.lab-instructions h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.lab-instructions > p {
+    color: #778477;
+    line-height: 1.7;
+}
+
+.ingredient-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.ingredient {
+    padding: 12px 16px;
+    border: 1px solid #cdd9c9;
+    border-radius: 5px;
+    background: white;
+    cursor: grab;
+    user-select: none;
+    transition: .25s;
+    animation: ingredientFloat 3s ease-in-out infinite;
+}
+
+.ingredient:nth-child(2) { animation-delay: .2s; }
+.ingredient:nth-child(3) { animation-delay: .4s; }
+.ingredient:nth-child(4) { animation-delay: .6s; }
+
+.ingredient:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    background: #e9f2e6;
+    box-shadow: 0 7px 15px #496b441b;
+}
+
+.ingredient:active {
+    cursor: grabbing;
+    transform: scale(.94);
+}
+
+.hint {
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.reset-button {
+    padding: 10px 15px;
+    border: 1px solid #b7c7b4;
+    background: white;
+    color: #58735b;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #e8f0e4;
+}
+
+.lab-workspace {
+    min-height: 300px;
+    background: #eaf0e7;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow: hidden;
+}
+
+.beaker {
+    position: relative;
+    width: 150px;
+    height: 190px;
+    border: 4px solid #8da99a;
+    border-top: 5px solid #8da99a;
+    border-radius: 5px 5px 30px 30px;
+    background: #ffffff8a;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.beaker.drag-over, .density-vessel.drag-over, .mixing-bowl.drag-over, .floating-vessel.drag-over, .crystal-dish.drag-over, .test-tube.drag-over {
+    outline: 3px dashed #65956a;
+    outline-offset: 5px;
+    transform: scale(1.04);
+}
+
+.beaker-liquid {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    background: #a7d6b0;
+    transition: height .7s;
+}
+
+.beaker-label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #81998a;
+    font-size: 10px;
+}
+
+#reactionBubbles {
+    position: absolute;
+    inset: 0;
+}
+
+.bubble {
+    position: absolute;
+    bottom: 10px;
+    border-radius: 50%;
+    background: #e9fff0;
+    animation: rise 1.8s infinite;
+}
+
+.result {
+    text-align: center;
+    color: #66836a;
+    font-size: 14px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.tube-row {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+}
+
+.test-tube {
+    width: 45px;
+    height: 145px;
+    border: 3px solid #8ca69b;
+    border-top: 5px solid #8ca69b;
+    border-radius: 5px 5px 20px 20px;
+    background: #ffffff9c;
+    overflow: hidden;
+    position: relative;
+}
+
+.tube-liquid {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    transition: .5s;
+    background: #b4a3c8;
+}
+
+.density-vessel {
+    width: 180px;
+    height: 200px;
+    border: 4px solid #8ca7a5;
+    border-radius: 8px 8px 30px 30px;
+    background: #ffffff80;
+    overflow: hidden;
+    position: relative;
+}
+
+#densityWater, #densityOil {
+    position: absolute;
+    width: 100%;
+    height: 0;
+    left: 0;
+    transition: height .8s;
+}
+
+#densityWater {
+    bottom: 0;
+    background: #a8d4df;
+}
+
+#densityOil {
+    bottom: 0;
+    background: #e8d69b;
+}
+
+.mixing-bowl {
+    width: 200px;
+    height: 125px;
+    border: 4px solid #8c9f90;
+    border-radius: 15px 15px 80px 80px;
+    background: #ffffff80;
+    overflow: hidden;
+    position: relative;
+}
+
+#mixedColour {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: transparent;
+    transition: background .8s;
+}
+
+.floating-vessel {
+    width: 220px;
+    height: 200px;
+    border: 4px solid #8ba8aa;
+    border-radius: 7px 7px 30px 30px;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff9e;
+}
+
+.water-surface {
+    position: absolute;
+    width: 100%;
+    height: 58%;
+    bottom: 0;
+    background: #a6d1dfaa;
+    border-top: 3px solid #86b6c5;
+}
+
+.floating-object {
+    position: absolute;
+    z-index: 2;
+    width: 27px;
+    height: 22px;
+    border-radius: 4px;
+    background: #bb9a6c;
+    animation: objectDrop .6s;
+}
+
+.crystal-dish {
+    width: 210px;
+    height: 115px;
+    border: 4px solid #92a596;
+    border-radius: 8px 8px 40px 40px;
+    position: relative;
+    overflow: hidden;
+    background: #ffffffa1;
+}
+
+#crystalWater {
+    position: absolute;
+    bottom: 0;
+    height: 0;
+    width: 100%;
+    background: #b8d8d4;
+    transition: height .6s;
+}
+
+.crystal {
+    position: absolute;
+    bottom: 10px;
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 25px solid #a7a0ca;
+    animation: crystalGrow 1.5s both;
+}
+
+.question-area {
+    margin-top: 45px;
+    padding: 25px;
+    background: #f4f7f1;
+    border-radius: 7px;
+}
+
+.question-area h3 {
+    margin-bottom: 8px;
+}
+
+.question-area > p {
+    color: #788678;
+    font-size: 14px;
+}
+
+.question-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.question-buttons button {
+    border: 1px solid #d2ded0;
+    padding: 11px 14px;
+    background: white;
+    border-radius: 4px;
+    color: #4f6652;
+    cursor: pointer;
+}
+
+.question-buttons button:hover {
+    background: #e8f1e5;
+}
+
+.answer {
+    display: none;
+    color: #547a58;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.answer.show {
+    display: block;
+    animation: appear .3s;
+}
+
+.progress-section {
+    padding: 70px 15%;
+    text-align: center;
+    background: #eaf1e5;
+}
+
+.progress-track {
+    max-width: 550px;
+    height: 12px;
+    margin: 25px auto 15px;
+    background: #d1ddcd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0;
+    height: 100%;
+    background: #719876;
+    transition: width .6s;
+}
+
+#progressText, #progressCount {
+    color: #718171;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.periodic-section {
+    padding: 75px 7%;
+    background: #fff;
+    text-align: center;
+}
+
+.periodic-description {
+    color: #7d897c;
+    margin-bottom: 25px;
+}
+
+.periodic-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    color: #718071;
+    margin-bottom: 25px;
+}
+
+.periodic-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.periodic-legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.legend-metal { background: #dcebdc; }
+.legend-nonmetal { background: #f2e5b8; }
+.legend-metalloid { background: #e8d9ed; }
+.legend-noble { background: #d8e8f1; }
+
+.periodic-scroll {
+    overflow-x: auto;
+    padding: 10px 0 20px;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(48px, 1fr));
+    gap: 4px;
+    min-width: 950px;
+}
+
+.element {
+    min-width: 0;
+    min-height: 67px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 1px solid #dce5d8;
+    border-radius: 4px;
+    color: #354737;
+    cursor: pointer;
+    transition: .2s;
+    padding: 3px 1px;
+}
+
+.element:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 5px 10px #344b321c;
+    z-index: 2;
+}
+
+.element-number {
+    font-size: 9px;
+    align-self: flex-start;
+    margin-left: 4px;
+}
+
+.element strong {
+    font-size: 17px;
+}
+
+.element small {
+    font-size: 8px;
+}
+
+.element.metal { background: #dcebdc; }
+.element.nonmetal { background: #f2e5b8; }
+.element.metalloid { background: #e8d9ed; }
+.element.noble { background: #d8e8f1; }
+.element.unknown { background: #e7e7e7; }
+
+.element-details {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 22px;
+    background: #f3f7f0;
+    border: 1px solid #e1e9dc;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 20px;
+}
+
+.detail-symbol {
+    min-width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    background: #dcebdc;
+    border-radius: 5px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.element-details h3 {
+    margin-bottom: 7px;
+}
+
+.element-details p {
+    color: #758174;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+footer {
+    background: #eaf1e5;
+    text-align: center;
+    padding: 40px 10%;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #788678;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer-note {
+    max-width: 650px;
+    margin: 20px auto 0;
+    font-size: 11px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(.5); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-130px) scale(1.2); opacity: 0; }
+}
+
+@keyframes liquidWave {
+    from { height: 55%; }
+    to { height: 62%; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ingredientFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes objectDrop {
+    from { transform: translateY(-80px) rotate(30deg); opacity: 0; }
+    to { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+@keyframes crystalGrow {
+    from { transform: scale(.1); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media(max-width: 850px) {
+    .experiment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .hero-art {
+        transform: scale(.8);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text > p:not(.eyebrow) {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-art {
+        height: 270px;
+        transform: scale(.75);
+    }
+
+    .experiment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading > p {
+        margin-top: 10px;
+    }
+
+    .lab-panel.active {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-panel {
+        padding: 20px;
+    }
+
+    .lab-workspace {
+        min-height: 270px;
+    }
+
+    .intro {
+        padding: 60px 8%;
+    }
+
+    .element-details {
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+}
